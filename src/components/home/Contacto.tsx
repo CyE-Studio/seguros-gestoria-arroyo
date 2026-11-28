@@ -6,7 +6,7 @@ import { EstadoApertura } from "@/components/ui/EstadoApertura";
 import { Icon, WhatsAppIcon } from "@/components/ui/Icon";
 import { MapaConsentido } from "@/components/ui/MapaConsentido";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FOTOS, NEGOCIO, rutaPublica } from "@/lib/constants";
+import { FOTOS, NEGOCIO, ZONA_ATENCION_TEXTO, rutaPublica } from "@/lib/constants";
 
 function Horario({
   titulo,
@@ -50,7 +50,7 @@ export function Contacto({ compacto = false }: ContactoProps) {
             id="contacto-titulo"
             sobretitulo="Contacto y localización"
             titulo="Ven a vernos, llámanos o escríbenos"
-            descripcion={`Estamos en la ${direccion.calle}, en el centro de ${direccion.localidad}. Sin cita previa para consultas rápidas.`}
+            descripcion={`Estamos en la ${direccion.calle}, en el centro de ${direccion.localidad}, y atendemos también a vecinos de ${ZONA_ATENCION_TEXTO}. Sin cita previa para consultas rápidas.`}
           />
         )}
 

@@ -1,4 +1,5 @@
-import { FOTOS, NEGOCIO, SITE_URL, rutaPublica } from "./constants";
+import { FOTOS, NEGOCIO, SITE_URL, ZONA_ATENCION, rutaPublica } from "./constants";
+import { type Guia, rutaGuia } from "./guias";
 import type { Pregunta } from "./faqs";
 import { PAGINAS_SERVICIO, type PaginaServicio, rutaServicio } from "./servicios";
 
@@ -46,7 +47,7 @@ export function negocioJsonLd() {
     },
     areaServed: [
       { "@type": "City", name: NEGOCIO.direccion.localidad },
-      { "@type": "City", name: "Mérida" },
+      ...ZONA_ATENCION.map((localidad) => ({ "@type": "City", name: localidad })),
       { "@type": "AdministrativeArea", name: NEGOCIO.direccion.provincia },
     ],
     openingHoursSpecification: [
@@ -113,10 +114,28 @@ export function servicioJsonLd(p: PaginaServicio) {
     },
     areaServed: [
       { "@type": "City", name: NEGOCIO.direccion.localidad },
-      { "@type": "City", name: "Mérida" },
+      ...ZONA_ATENCION.map((localidad) => ({ "@type": "City", name: localidad })),
       { "@type": "AdministrativeArea", name: NEGOCIO.direccion.provincia },
     ],
     ...(p.area === "seguros" && { brand: { "@type": "Brand", name: "MAPFRE" } }),
+  };
+}
+
+/** Datos estructurados de una guía: artículo firmado por el negocio. */
+export function guiaJsonLd(g: Guia) {
+  const negocio = { "@type": "Organization", "@id": ID_NEGOCIO, name: NEGOCIO.nombre, url: SITE_URL };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: g.titulo,
+    description: g.descripcionSeo,
+    datePublished: g.publicada,
+    dateModified: g.revisada,
+    inLanguage: "es",
+    author: negocio,
+    publisher: negocio,
+    image: [`${SITE_URL}/opengraph-image.png`],
+    mainEntityOfPage: `${SITE_URL}${rutaGuia(g)}`,
   };
 }
 

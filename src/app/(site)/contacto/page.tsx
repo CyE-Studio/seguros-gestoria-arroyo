@@ -6,7 +6,9 @@ import { PideCita } from "@/components/contacto/PideCita";
 import { Contacto } from "@/components/home/Contacto";
 import { Button } from "@/components/ui/Button";
 import { Icon, WhatsAppIcon } from "@/components/ui/Icon";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
+import { negocioJsonLd } from "@/lib/seo";
 import { NEGOCIO } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
 export default function ContactoPage() {
   return (
     <>
+      <JsonLd data={negocioJsonLd()} />
       <PageHero
         migas={[{ nombre: "Contacto", href: "/contacto" }]}
         sobretitulo="Contacto"

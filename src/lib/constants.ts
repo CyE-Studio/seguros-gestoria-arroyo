@@ -55,6 +55,16 @@ export const NEGOCIO = {
     "https://www.google.com/maps?q=Avenida+de+Extremadura+17%2C+06850+Arroyo+de+San+Serv%C3%A1n%2C+Badajoz&z=16&output=embed",
 } as const;
 
+/**
+ * Localidades cercanas desde las que vienen clientes a la oficina. Se nombran
+ * en la web y en los datos para Google (búsquedas del tipo "gestoría cerca de
+ * Calamonte"). PENDIENTE: que el cliente confirme la lista.
+ */
+export const ZONA_ATENCION = ["Calamonte", "Lobón", "Torremejía", "Solana de los Barros", "Mérida"] as const;
+
+/** "Calamonte, Lobón, … y Mérida" */
+export const ZONA_ATENCION_TEXTO = `${ZONA_ATENCION.slice(0, -1).join(", ")} y ${ZONA_ATENCION[ZONA_ATENCION.length - 1]}`;
+
 /** URL pública completa, incluida la subcarpeta si la hay (GitHub Pages). Sin barra final. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 

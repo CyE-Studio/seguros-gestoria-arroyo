@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "@/lib/constants";
+import { GUIAS, rutaGuia } from "@/lib/guias";
 import { PAGINAS_SERVICIO, rutaServicio } from "@/lib/servicios";
 import { getCampanas } from "@/services/campanas";
 
@@ -30,5 +31,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...estaticas, ...servicios, ...dinamicas];
+  const guias: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/guias`, changeFrequency: "monthly", priority: 0.7 },
+    ...GUIAS.map((g) => ({
+      url: `${SITE_URL}${rutaGuia(g)}`,
+      lastModified: g.revisada,
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    })),
+  ];
+
+  return [...estaticas, ...servicios, ...guias, ...dinamicas];
 }

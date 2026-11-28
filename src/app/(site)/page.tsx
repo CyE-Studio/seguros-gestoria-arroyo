@@ -4,6 +4,7 @@ import { Contacto } from "@/components/home/Contacto";
 import { CtaFinal } from "@/components/home/CtaFinal";
 import { DosVias } from "@/components/home/DosVias";
 import { GestionesMapfre } from "@/components/home/GestionesMapfre";
+import { GuiasDestacadas } from "@/components/home/GuiasDestacadas";
 import { Hero } from "@/components/home/Hero";
 import { Resenas } from "@/components/home/Resenas";
 import { UltimasCampanas } from "@/components/home/UltimasCampanas";
@@ -31,6 +32,7 @@ export default function HomePage() {
       <UltimasCampanas />
       <ComoTrabajamos />
       <Resenas />
+      <GuiasDestacadas />
       <Faq preguntas={FAQ_HOME} />
       <Contacto />
       <CtaFinal />

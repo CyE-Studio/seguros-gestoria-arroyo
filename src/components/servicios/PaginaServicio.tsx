@@ -9,7 +9,8 @@ import { Icon, WhatsAppIcon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { NEGOCIO } from "@/lib/constants";
+import { NEGOCIO, ZONA_ATENCION_TEXTO } from "@/lib/constants";
+import { guiasDeServicio, rutaGuia } from "@/lib/guias";
 import { IMAGEN_COMPARTIR, servicioJsonLd, urlCanonica } from "@/lib/seo";
 import {
   type AreaServicio,
@@ -58,6 +59,7 @@ export function PaginaServicio({ datos }: { datos: Datos }) {
     ? "from-mapfre-50 to-mapfre-100 text-mapfre-600"
     : "from-brand-50 to-brand-100 text-brand-700";
   const relacionados = serviciosRelacionados(datos);
+  const guias = guiasDeServicio(`${datos.area}/${datos.slug}`);
 
   return (
     <>
@@ -128,6 +130,18 @@ export function PaginaServicio({ datos }: { datos: Datos }) {
               ))}
             </ul>
             {datos.queTraer.nota && <p className="mt-6 text-slate-600">{datos.queTraer.nota}</p>}
+            {guias.length > 0 && (
+              <ul className="mt-6 space-y-2">
+                {guias.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={rutaGuia(g)} className={`inline-flex items-start gap-2 font-semibold ${acento} hover:underline`}>
+                      <Icon name="file-text" className="mt-0.5 h-5 w-5 shrink-0" />
+                      Guía: {g.titulo}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-soft">
@@ -142,7 +156,7 @@ export function PaginaServicio({ datos }: { datos: Datos }) {
             </ul>
             <p className="mt-6 border-t border-slate-200 pt-5 text-sm text-slate-500">
               Estamos en la {NEGOCIO.direccion.calle}, {NEGOCIO.direccion.localidad}. Atendemos de
-              lunes a viernes de 9:00 a 14:00, también a clientes de la comarca de Mérida.{" "}
+              lunes a viernes de 9:00 a 14:00, también a vecinos de {ZONA_ATENCION_TEXTO}.{" "}
               <Link href="/contacto" className={`font-semibold ${acento} hover:underline`}>
                 Cómo llegar
               </Link>

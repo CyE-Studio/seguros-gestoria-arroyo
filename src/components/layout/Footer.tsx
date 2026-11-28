@@ -81,6 +81,11 @@ export function Footer() {
                 Campañas y promociones
               </Link>
             </li>
+            <li>
+              <Link href="/guias" className="enlace-sub inline-block text-sm text-brand-200 hover:translate-x-0.5 hover:text-white">
+                Guías prácticas
+              </Link>
+            </li>
           </ul>
         </div>
 
