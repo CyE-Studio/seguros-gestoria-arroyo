@@ -17,23 +17,23 @@
     "cf:www": "wrangler deploy -c redireccion-www/wrangler.jsonc"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.14.0",
+    "@anthropic-ai/sdk": "^1.17.0",
     "next": "^15.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261124.2",
+    "@cloudflare/workers-types": "^5.20261203.1",
     "@eslint/eslintrc": "^3.3.0",
-    "@tailwindcss/postcss": "^4.1.0",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.0.0",
-    "@types/react": "^19.1.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.1.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "^15.5.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.0",
-    "wrangler": "^4.158.0"
+    "wrangler": "^4.171.0"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
